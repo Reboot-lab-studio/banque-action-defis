@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Banque d'Actions Intelligente - Management Régénératif</title>
+  <meta name="description" content="49 actions concrètes avec mise en œuvre détaillée pour les 7 défis professionnels">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(135deg,#f0fdfa 0%,#ecfeff 100%);min-height:100vh}
+    .container{max-width:1200px;margin:0 auto;padding:0 1rem}
+    .header{background:linear-gradient(135deg,#0d9488 0%,#0891b2 100%);color:white;padding:1.5rem 1rem;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1)}
+    .header h1{font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:0.5rem}
+    .header p{color:#99f6e4;font-size:0.875rem;margin-top:0.25rem}
+    .stats{display:flex;gap:0.75rem;margin-top:0.5rem}
+    .stat{background:rgba(255,255,255,0.2);padding:0.25rem 0.75rem;border-radius:9999px;font-size:0.75rem;backdrop-filter:blur(4px)}
+    .main{padding:1.5rem 0}
+    .section-title{font-size:1rem;font-weight:600;color:#1f2937;margin-bottom:1rem}
+    .defis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.75rem;margin-bottom:2rem}
+    .defi-btn{padding:1rem;border-radius:0.75rem;text-align:center;border:2px solid transparent;cursor:pointer;transition:all 0.2s}
+    .defi-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+    .defi-btn.active{border-color:currentColor;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+    .defi-btn .emoji{font-size:1.5rem;margin-bottom:0.25rem}
+    .defi-btn .name{font-size:0.75rem;font-weight:600}
+    .defi-btn .count{font-size:0.625rem;opacity:0.7}
+    .conseil{padding:1rem;border-radius:0.75rem;border-left:4px solid;margin-bottom:1.5rem;font-size:0.875rem}
+    .alerte{background:#fef2f2;border:1px solid #fecaca;border-radius:0.5rem;padding:0.75rem;margin-bottom:0.75rem;color:#991b1b;font-size:0.75rem}
+    .filters{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;align-items:center}
+    .filter-btn{padding:0.5rem 1rem;border-radius:0.5rem;font-size:0.875rem;font-weight:500;border:none;cursor:pointer;transition:all 0.2s}
+    .filter-btn.active{background:#0d9488;color:white}
+    .filter-btn:not(.active){background:white;color:#4b5563}
+    .filter-btn:not(.active):hover{background:#f3f4f6}
+    .search{flex:1;min-width:200px;padding:0.5rem 1rem;border:1px solid #e5e7eb;border-radius:0.5rem;font-size:0.875rem}
+    .search:focus{outline:none;border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,0.1)}
+    .results-count{font-size:0.75rem;color:#6b7280}
+    .actions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem}
+    .action-card{background:white;border-radius:0.75rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);overflow:hidden;cursor:pointer;transition:all 0.2s;border-left:4px solid}
+    .action-card:hover{box-shadow:0 10px 25px rgba(0,0,0,0.1);transform:translateY(-2px)}
+    .action-card .content{padding:1rem}
+    .action-card .header-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem}
+    .action-card .badges{display:flex;gap:0.5rem;align-items:center}
+    .action-card .badge{font-size:0.625rem;padding:0.125rem 0.5rem;border-radius:9999px;font-weight:500}
+    .action-card .actions-btns{display:flex;gap:0.25rem}
+    .action-card .action-btn{padding:0.375rem;border-radius:0.375rem;border:none;cursor:pointer;transition:all 0.15s;background:transparent}
+    .action-card .action-btn:hover{background:#f3f4f6}
+    .action-card .action-btn.active-fav{color:#f59e0b;background:#fef3c7}
+    .action-card .action-btn.active-test{color:#7c3aed;background:#ede9fe}
+    .action-card h3{font-size:0.9375rem;font-weight:600;color:#1f2937;margin-bottom:0.5rem;line-height:1.4}
+    .action-card .preview{font-size:0.8125rem;color:#6b7280;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:0.75rem}
+    .action-card .meta{display:flex;gap:0.75rem;font-size:0.6875rem}
+    .action-card .meta-item{display:flex;align-items:center;gap:0.25rem;padding:0.25rem 0.5rem;background:#f3f4f6;border-radius:9999px}
+    .action-card .footer{padding:0.5rem 1rem;background:#f9fafb;border-top:1px solid #f3f4f6;font-size:0.6875rem;color:#0d9488;font-weight:500}
+    .empty{background:white;border-radius:0.75rem;padding:3rem;text-align:center}
+    .empty .icon{font-size:3rem;margin-bottom:1rem}
+    .empty p{color:#6b7280;margin-bottom:1rem}
+    .empty button{color:#0d9488;background:none;border:none;cursor:pointer;text-decoration:underline}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px)}
+    .modal{background:white;border-radius:1rem;max-width:640px;width:100%;max-height:90vh;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);animation:slideUp 0.3s ease}
+    @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .modal-header{padding:1.5rem;border-bottom:1px solid #f3f4f6}
+    .modal-header .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+    .modal-header .badges{display:flex;gap:0.5rem;flex-wrap:wrap}
+    .modal-header .badge{font-size:0.6875rem;padding:0.25rem 0.75rem;border-radius:9999px;font-weight:500}
+    .modal-header .close{padding:0.5rem;border-radius:0.5rem;border:none;cursor:pointer;background:transparent;font-size:1.25rem}
+    .modal-header .close:hover{background:#f3f4f6}
+    .modal-header h2{font-size:1.25rem;font-weight:700;color:#1f2937;line-height:1.4}
+    .modal-body{padding:1.5rem;overflow-y:auto;max-height:calc(90vh - 200px)}
+    .modal-body .meta-grid{display:flex;flex-wrap:wrap;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid #f3f4f6;margin-bottom:1.5rem}
+    .modal-body .meta-item{display:flex;align-items:center;gap:0.5rem}
+    .modal-body .meta-label{font-size:0.75rem;color:#6b7280}
+    .modal-body .meta-value{font-size:0.875rem}
+    .modal-body h3{font-size:0.9375rem;font-weight:600;color:#1f2937;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem}
+    .modal-body .mise-en-oeuvre{background:#f9fafb;padding:1rem;border-radius:0.75rem;font-size:0.875rem;color:#374151;line-height:1.7}
+    .modal-body .buttons{display:flex;gap:0.75rem;margin-top:1.5rem}
+    .modal-body .btn{flex:1;padding:0.75rem;border-radius:0.75rem;font-weight:500;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.5rem;border:2px solid transparent}
+    .modal-body .btn-fav{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+    .modal-body .btn-fav:hover{background:#fde68a}
+    .modal-body .btn-fav.active{background:#f59e0b;color:white;border-color:#f59e0b}
+    .modal-body .btn-test{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+    .modal-body .btn-test:hover{background:#ddd6fe}
+    .modal-body .btn-test.active{background:#7c3aed;color:white;border-color:#7c3aed}
+    .footer-site{background:#1f2937;color:white;padding:2rem 1rem;margin-top:3rem;text-align:center}
+    .footer-site p{font-size:0.75rem;color:#9ca3af}
+    .footer-site p:first-child{color:#d1d5db;margin-bottom:0.5rem}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    const DEFIS = [
+      { id: 'eco', nom: 'Éco-anxiété', emoji: '🌍', color: '#059669', bgLight: '#ecfdf5', bgMedium: '#d1fae5' },
+      { id: 'sens', nom: 'Perte de sens', emoji: '🧭', color: '#2563eb', bgLight: '#eff6ff', bgMedium: '#dbeafe' },
+      { id: 'defiance', nom: 'Défiance', emoji: '🛡️', color: '#ea580c', bgLight: '#fff7ed', bgMedium: '#ffedd5' },
+      { id: 'obsolescence', nom: 'Obsolescence', emoji: '🤖', color: '#7c3aed', bgLight: '#f5f3ff', bgMedium: '#ede9fe' },
+      { id: 'epuisement', nom: 'Épuisement', emoji: '🔋', color: '#dc2626', bgLight: '#fef2f2', bgMedium: '#fee2e2' },
+      { id: 'isolement', nom: 'Isolement', emoji: '🏝️', color: '#0891b2', bgLight: '#ecfeff', bgMedium: '#cffafe' },
+      { id: 'desengagement', nom: 'Désengagement', emoji: '🚪', color: '#475569', bgLight: '#f8fafc', bgMedium: '#f1f5f9' }
+    ];
+
+    const CONSEILS = {
+      eco: "💡 Si l'éco-anxiété alimente d'autres défis : Traitez d'abord l'éco-anxiété si elle est en amont de votre chaîne (ex: éco-anxiété → perte de sens → désengagement).",
+      sens: "💡 Si la perte de sens est alimentée par d'autres défis : Vérifiez si l'éco-anxiété, la défiance ou l'épuisement ne sont pas les causes racines.",
+      defiance: "💡 Si la défiance alimente l'isolement ou le désengagement : Restaurer la confiance avec une seule personne peut suffire à débloquer la situation.",
+      obsolescence: "💡 L'obsolescence est souvent un sentiment plus qu'une réalité : Vos compétences « soft » ne deviennent pas obsolètes. L'IA amplifie les humains.",
+      epuisement: "💡 L'épuisement est souvent le symptôme final de plusieurs défis combinés. Traitez-le en priorité, mais cherchez aussi les causes en amont.",
+      isolement: "💡 L'isolement se résout par des micro-actions répétées. Une seule connexion authentique peut suffire à briser le cercle vicieux.",
+      desengagement: "💡 Le désengagement est souvent l'aboutissement d'autres défis non traités. Avant de partir, vérifiez si les causes peuvent être résolues."
+    };
+
+    const ALERTE = "⚠️ Si votre score d'épuisement est en zone Prioritaire (≥41/50) avec des symptômes physiques (insomnie, douleurs, anxiété), consultez un médecin AVANT de continuer. Votre santé prime.";
+
+    const HORIZONS = {
+      quickwin: { label: '⚡ Quick Win', sub: 'Cette semaine', color: '#10B981', bg: '#D1FAE5' },
+      moyen: { label: '📆 3-6 mois', sub: 'Moyen terme', color: '#8B5CF6', bg: '#EDE9FE' },
+      long: { label: '🎯 12 mois', sub: 'Long terme', color: '#3B82F6', bg: '#DBEAFE' }
+    };
+
+    const EFFORTS = { faible: { label: 'Faible', emoji: '🟢' }, moyen: { label: 'Moyen', emoji: '🟡' }, fort: { label: 'Élevé', emoji: '🔴' } };
+    const IMPACTS = { moyen: { label: 'Moyen', stars: 2 }, fort: { label: 'Fort', stars: 3 }, tres_fort: { label: 'Très fort', stars: 4 } };
+
+    const ACTIONS = [
+      // ÉCO-ANXIÉTÉ (7)
+      { id: 1, defi: 'eco', horizon: 'quickwin', titre: "Identifier une action écologique concrète dans votre périmètre", effort: 'faible', impact: 'moyen', miseEnOeuvre: "Consacrez 15 minutes cette semaine à observer votre environnement de travail avec des « lunettes vertes ». Repérez un geste écologique simple : éteindre votre écran en partant, imprimer recto-verso, apporter une tasse réutilisable, mutualiser un trajet. L'objectif n'est pas de révolutionner l'entreprise, mais de reprendre le contrôle par une action concrète. Cette micro-action transforme l'éco-anxiété paralysante en éco-responsabilité active. Notez cette action et mesurez-la pendant un mois : compter vos impressions économisées crée un sentiment d'efficacité qui apaise l'angoisse climatique." },
+      { id: 2, defi: 'eco', horizon: 'quickwin', titre: "Rejoindre ou créer un groupe interne sur les enjeux environnementaux", effort: 'faible', impact: 'fort', miseEnOeuvre: "Recherchez s'il existe un groupe RSE ou réseau « green » dans votre entreprise (intranet, Slack, Teams). Si oui, présentez-vous et demandez comment participer. Si aucun groupe n'existe, identifiez 2-3 collègues partageant vos préoccupations et proposez-leur un déjeuner. L'éco-anxiété se nourrit de l'isolement ; partager ses inquiétudes avec d'autres est thérapeutique. Ce groupe deviendra votre espace de parole et d'action collective, où l'impuissance individuelle se transforme en puissance du nombre." },
+      { id: 3, defi: 'eco', horizon: 'moyen', titre: "Proposer un projet à impact environnemental positif", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Identifiez un « irritant vert » : processus polluant, gaspillage récurrent, opportunité d'amélioration. Préparez une proposition en une page : problème, solution, bénéfices (environnementaux ET économiques), ressources, planning. Demandez 15 minutes à votre manager. Soyez stratégique : reliez votre projet aux priorités de l'entreprise (réduction des coûts, image de marque). Proposez de piloter ce projet avec un périmètre clair. Ce passage à l'action transforme votre éco-anxiété en éco-contribution visible." },
+      { id: 4, defi: 'eco', horizon: 'moyen', titre: "Vous former aux enjeux climat/biodiversité (Fresque du Climat, MOOC)", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Inscrivez-vous à une Fresque du Climat (fresqueduclimat.org) : cet atelier de 3h basé sur les rapports du GIEC transforme l'angoisse en compréhension structurée. Complétez par un MOOC (Fun-MOOC, ADEME). Demandez si ces formations peuvent être prises en charge. Paradoxalement, mieux comprendre l'ampleur du problème réduit l'anxiété : vous passez de la peur diffuse à l'action informée. Bonus : proposez ensuite d'animer une Fresque pour vos collègues." },
+      { id: 5, defi: 'eco', horizon: 'moyen', titre: "Documenter l'impact environnemental de vos projets pour sensibiliser", effort: 'moyen', impact: 'moyen', miseEnOeuvre: "Choisissez un projet et ajoutez une dimension « bilan carbone ». Utilisez les outils ADEME ou simulateurs en ligne pour estimer l'empreinte des choix techniques. Présentez ces données dans vos comptes-rendus : « Option A = X kg CO2, Option B = Y kg CO2 ». Cette documentation factuelle sensibilise sans moraliser. Vous devenez le « traducteur carbone » de l'équipe, rendant visible l'invisible. Cette expertise valorise votre profil tout en servant vos convictions." },
+      { id: 6, defi: 'eco', horizon: 'long', titre: "Intégrer des critères environnementaux dans vos décisions professionnelles", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Construisez votre « matrice de décision verte » : pour chaque décision importante (fournisseur, événement, projet), ajoutez un critère « impact environnemental » aux critères habituels. Commencez par les décisions où vous avez de l'autonomie, puis étendez à l'équipe. Documentez les choix. Au bout d'un an, vous aurez un corpus de bonnes pratiques. Vous passez du statut de collaborateur éco-anxieux à celui de manager éco-responsable, alignant actes professionnels et valeurs personnelles." },
+      { id: 7, defi: 'eco', horizon: 'long', titre: "Devenir référent RSE/environnement dans votre périmètre", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Positionnez-vous officiellement comme référent environnement. Demandez un entretien avec votre manager et RH pour formaliser : périmètre, temps alloué (même 10%), objectifs annuels. Proposez un plan avec 3-4 initiatives et indicateurs. Ce rôle vous donne légitimité, accès aux instances de décision, influence sur la stratégie. Votre éco-anxiété se transforme en mission reconnue. Vous n'êtes plus celui qui s'inquiète, mais celui qui agit." },
+      
+      // PERTE DE SENS (7)
+      { id: 10, defi: 'sens', horizon: 'quickwin', titre: "Lister 3 impacts positifs concrets de votre travail cette semaine", effort: 'faible', impact: 'moyen', miseEnOeuvre: "Prenez 10 minutes vendredi pour répondre : « Qu'est-ce qui a été mieux grâce à mon travail ? » Soyez concret : collègue aidé, client satisfait, problème résolu, erreur évitée. Notez ces 3 impacts dans un carnet. L'exercice force le cerveau à chercher le positif là où il ne voyait que routine. Répétez chaque semaine pendant un mois. Vous construirez une « preuve de sens » factuelle qui contrebalance le sentiment de futilité. Relisez ces notes quand le doute revient." },
+      { id: 11, defi: 'sens', horizon: 'quickwin', titre: "Demander à un bénéficiaire de votre travail ce que vous lui apportez", effort: 'faible', impact: 'fort', miseEnOeuvre: "Identifiez une personne qui bénéficie de votre travail : collègue d'un autre service, client interne, utilisateur final. Envoyez un message : « J'aimerais comprendre comment mon travail t'aide. Aurais-tu 10 minutes ? » Cette conversation sera surprenante : vous découvrirez des impacts insoupçonnés. Le regard de l'autre sur votre contribution est souvent plus valorisant que votre propre perception. Cette reconnexion avec le « pourquoi » est un antidote puissant contre la perte de sens." },
+      { id: 12, defi: 'sens', horizon: 'moyen', titre: "Clarifier avec votre manager la contribution de votre rôle aux objectifs", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Demandez un entretien dédié : « Je voudrais mieux comprendre comment mon rôle contribue aux objectifs. » Préparez des questions : Quelle est ma valeur ajoutée unique ? Quels résultats attendez-vous ? Comment mon travail s'inscrit-il dans la stratégie ? Si les réponses restent vagues, proposez vous-même une formulation et demandez validation. Ce dialogue clarifie les attentes et révèle souvent un décalage entre ce que vous croyez devoir faire et ce qu'on attend vraiment. La clarté est le premier pas vers le sens." },
+      { id: 13, defi: 'sens', horizon: 'moyen', titre: "Identifier et demander des missions « à impact » qui vous motivent", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Listez les activités qui vous ont donné le plus de satisfaction. Identifiez le fil rouge : contact client, résolution de problèmes, créativité, transmission ? Repérez les projets correspondants dans l'organisation. Lors d'un entretien avec votre manager, formulez : « J'aimerais contribuer davantage à [type de mission]. Y a-t-il une opportunité ? » Proposez un pourcentage de votre temps (10-20%) plutôt qu'un changement radical. Une mission stimulante peut suffire à relancer l'engagement." },
+      { id: 14, defi: 'sens', horizon: 'moyen', titre: "Rencontrer des personnes dont le travail a du sens pour vous (benchmark)", effort: 'moyen', impact: 'moyen', miseEnOeuvre: "Identifiez 3-4 personnes dont le travail vous inspire. Contactez-les pour un « café découverte » de 30 minutes : « Votre travail m'inspire. Auriez-vous 30 minutes pour me raconter votre chemin ? » Préparez des questions : Comment avez-vous trouvé ce qui vous anime ? Quels compromis ? Quels conseils ? Ces conversations ouvrent des perspectives, révèlent des chemins insoupçonnés, nourrissent votre réflexion sans pression de décision immédiate." },
+      { id: 15, defi: 'sens', horizon: 'long', titre: "Redéfinir votre rôle pour y intégrer plus de missions à valeur ajoutée", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Après plusieurs mois d'observation, formalisez une évolution de poste. Rédigez une proposition de « job crafting » : gardez 70-80% de vos missions, proposez d'en déléguer 10-20% (tâches à faible valeur), ajoutez 10-20% de nouvelles missions alignées avec vos aspirations. Présentez comme un « gagnant-gagnant » : plus engagé = plus performant. Appuyez-vous sur des réussites. Cette négociation demande du courage, mais peut transformer votre quotidien." },
+      { id: 16, defi: 'sens', horizon: 'long', titre: "Envisager une mobilité interne vers un poste plus aligné avec vos valeurs", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Si votre poste reste structurellement désaligné, explorez les opportunités internes. Consultez les offres de mobilité, identifiez les services dont la mission vous parle. Cultivez votre réseau interne : déjeuners, collaborations transverses. Informez votre RH : « Je cherche à évoluer vers des missions plus en lien avec [domaine]. Quelles opportunités voyez-vous ? » La mobilité interne préserve ancienneté et réseau tout en offrant un nouveau départ." },
+      
+      // DÉFIANCE (7)
+      { id: 20, defi: 'defiance', horizon: 'quickwin', titre: "Identifier une personne de confiance avec qui échanger authentiquement", effort: 'faible', impact: 'fort', miseEnOeuvre: "Passez en revue vos relations et identifiez une personne avec qui vous pouvez parler sans filtre : pair, ancien manager, collègue d'un autre service. Proposez un déjeuner : « J'ai besoin de parler à quelqu'un en qui j'ai confiance. Puis-je te partager quelques doutes ? » Cette conversation permet de verbaliser vos inquiétudes, les tester contre un regard bienveillant, sortir de la rumination solitaire. Souvent, dire à voix haute ses doutes suffit à en réduire le poids. Cette personne devient votre « ancre de confiance »." },
+      { id: 21, defi: 'defiance', horizon: 'quickwin', titre: "Vérifier un « on-dit » avant de le croire (fact-checking interne)", effort: 'faible', impact: 'moyen', miseEnOeuvre: "La prochaine fois que vous entendez une rumeur, résistez à l'impulsion de la croire. Identifiez une source fiable : document officiel, personne directement concernée, canal interne. Posez la question : « J'ai entendu que [rumeur]. Sais-tu ce qu'il en est vraiment ? » Dans 80% des cas, la réalité est plus nuancée ou différente. Ce réflexe de vérification vous libère du « brouillard de méfiance » qui déforme la perception. Faites-en une habitude." },
+      { id: 22, defi: 'defiance', horizon: 'moyen', titre: "Demander à votre manager des clarifications sur les décisions floues", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Identifiez une décision récente que vous n'avez pas comprise. Demandez un entretien non-confrontationnel : « J'aimerais mieux comprendre la décision concernant [sujet]. Pourrais-tu m'expliquer le contexte ? » Écoutez vraiment, posez des questions, reformulez. Même si vous n'êtes pas d'accord, comprendre le « pourquoi » réduit la défiance. Souvent, les managers ne réalisent pas que leurs décisions semblent opaques. Votre demande les encourage à mieux communiquer." },
+      { id: 23, defi: 'defiance', horizon: 'moyen', titre: "Participer aux instances où les décisions sont prises (si possible)", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Renseignez-vous sur les instances accessibles : comités projets, groupes de travail, réunions élargies, CSE. Demandez à y participer : « J'aimerais mieux comprendre comment les décisions sont prises. Serait-il possible d'assister ? » Voir de l'intérieur les arbitrages, contraintes, débats transforme la perception. Le « ils » mystérieux devient un groupe de personnes avec leurs propres difficultés." },
+      { id: 24, defi: 'defiance', horizon: 'moyen', titre: "Exprimer vos doutes de manière constructive plutôt que de les ruminer", effort: 'moyen', impact: 'moyen', miseEnOeuvre: "Au lieu de garder vos doutes (où ils s'amplifient) ou de les partager de manière cynique, formulez-les constructivement : « Je ressens [émotion] quand [situation] parce que [besoin]. J'aurais besoin de [demande]. » Exemple : « Je suis inquiet quand les réorganisations sont annoncées tard. Serait-il possible d'avoir un préavis plus long ? » Cette communication assertive transforme la plainte en demande d'amélioration et ouvre un dialogue." },
+      { id: 25, defi: 'defiance', horizon: 'long', titre: "Construire un réseau d'alliés fiables à différents niveaux", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Cartographiez les personnes de confiance à différents niveaux et services. Cultivez ces relations par des échanges réguliers : cafés, conseils, partage d'informations. Ce réseau devient votre « système d'alerte » : quand une rumeur circule, vous pouvez la vérifier. Quand une décision vous inquiète, vous avez des interlocuteurs. Quand vous avez besoin d'appui, vous savez à qui vous adresser. Ce maillage est votre meilleure protection contre l'isolement et la défiance." },
+      { id: 26, defi: 'defiance', horizon: 'long', titre: "Devenir vous-même une source de transparence pour votre entourage", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Plutôt que de subir l'opacité, devenez acteur de la transparence. Dans votre périmètre, partagez proactivement les informations : contexte des décisions, avancée des projets, contraintes. Quand vous ne pouvez pas répondre, dites-le clairement. Quand vous faites une erreur, reconnaissez-la. Cette posture est contagieuse : les autres vous font confiance puis imitent votre comportement. Vous créez un îlot de confiance qui peut s'étendre." },
+      
+      // OBSOLESCENCE (7)
+      { id: 30, defi: 'obsolescence', horizon: 'quickwin', titre: "Tester un outil IA (ChatGPT, Copilot) sur une tâche simple", effort: 'faible', impact: 'fort', miseEnOeuvre: "Choisissez une tâche simple et non confidentielle : résumer un texte, reformuler un email, générer des idées. Testez avec ChatGPT (gratuit) ou Claude. L'objectif n'est pas de maîtriser l'outil, mais de démystifier l'IA. Vous découvrirez un outil puissant mais imparfait, qui amplifie vos compétences plutôt que de les remplacer. Votre jugement, contexte, expertise restent indispensables. Cette première prise en main réduit considérablement l'anxiété technologique." },
+      { id: 31, defi: 'obsolescence', horizon: 'quickwin', titre: "Demander à un collègue plus jeune de vous montrer un outil", effort: 'faible', impact: 'moyen', miseEnOeuvre: "Identifiez un collègue plus « digital native » et proposez un échange : « Tu utilises [outil] et ça m'intrigue. Aurais-tu 20 minutes pour me montrer ? » Ce « mentorat inversé » est bénéfique pour les deux : vous apprenez, il valorise son expertise. Choisissez un outil visible : raccourci clavier, fonctionnalité logiciel, application de productivité. Commencez petit. L'apprentissage intergénérationnel désacralise la technologie et crée du lien." },
+      { id: 32, defi: 'obsolescence', horizon: 'moyen', titre: "Identifier les 3 compétences clés à développer dans les 12 prochains mois", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Analysez l'évolution de votre métier : compétences demandées, technologies émergentes. Consultez les offres d'emploi, articles spécialisés, votre réseau. Croisez avec vos lacunes ressenties. Sélectionnez 3 compétences maximum : technique, soft, transverse. Pour chacune, définissez un objectif mesurable : « Maîtriser les bases de [outil] ». Ce plan de développement vous redonne le contrôle sur votre employabilité." },
+      { id: 33, defi: 'obsolescence', horizon: 'moyen', titre: "Suivre une formation sur un sujet technique qui vous intimide", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Identifiez LE sujet qui vous fait peur : IA, code, data. Recherchez une formation adaptée : MOOC gratuit (Coursera, OpenClassrooms), tutoriel YouTube, formation interne. Bloquez 2-3h/semaine pendant un mois. L'objectif n'est pas de devenir expert, mais de « casser la glace » : comprendre bases, vocabulaire, possibilités. Cette familiarisation transforme la peur en curiosité. Le sujet est souvent plus accessible qu'il n'y paraît." },
+      { id: 34, defi: 'obsolescence', horizon: 'moyen', titre: "Négocier du temps de formation avec votre manager", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Préparez une demande structurée : compétence à développer, pertinence pour le poste et l'équipe, formation identifiée (coût, durée), temps nécessaire. Présentez comme investissement gagnant-gagnant : plus performant, polyvalent, engagé. Si budget contraint, proposez alternatives : autoformation, formation en ligne, mentorat interne. La plupart des managers apprécient les collaborateurs qui prennent en main leur développement. Formalisez et intégrez à vos objectifs annuels." },
+      { id: 35, defi: 'obsolescence', horizon: 'long', titre: "Devenir « passeur » : former les autres sur vos compétences expertes", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Identifiez vos compétences d'expert. Proposez de transmettre : formation interne, mentorat de juniors, documentation. Cette posture vous repositionne : au lieu de rattraper votre retard, vous transmettez un savoir précieux. Vos compétences « anciennes » ne sont pas obsolètes, elles sont rares. La transmission actualise vos connaissances. Proposez de formaliser ce rôle : animateur formation, référent métier, tuteur." },
+      { id: 36, defi: 'obsolescence', horizon: 'long', titre: "Construire un parcours de montée en compétences avec votre RH", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Demandez un entretien avec RH/responsable formation pour un plan pluriannuel. Apportez votre auto-diagnostic : compétences actuelles, à développer, évolution souhaitée. Demandez quels dispositifs existent : CPF, plan formation, VAE, bilan compétences, coaching. Co-construisez un parcours sur 2-3 ans avec jalons. Ce plan vous sécurise psychologiquement et engage l'entreprise. Revoyez-le chaque année." },
+      
+      // ÉPUISEMENT (7)
+      { id: 40, defi: 'epuisement', horizon: 'quickwin', titre: "Bloquer 2h de travail concentré sans interruption cette semaine", effort: 'faible', impact: 'fort', miseEnOeuvre: "Identifiez un créneau de 2h à sanctuariser. Bloquez avec un intitulé dissuasif (« Réservé », « Projet stratégique »). Pendant ce temps : notifications coupées, téléphone en mode avion, messagerie fermée, signal « Ne pas déranger ». Consacrez à une tâche de fond. Vous redécouvrirez le plaisir du travail profond. Ces 2h productives équivalent souvent à une journée « normale ». Faites-en un rituel hebdomadaire non négociable." },
+      { id: 41, defi: 'epuisement', horizon: 'quickwin', titre: "Dire non à une demande non urgente (même petite)", effort: 'faible', impact: 'fort', miseEnOeuvre: "La prochaine fois qu'on vous demande quelque chose de non urgent, prenez 10 secondes : Est-ce important ? Est-ce à moi ? Est-ce maintenant ? Si non à l'une de ces questions, déclinez : « Je suis sur des priorités, ce sera compliqué. Peux-tu voir avec [alternative] ? » ou « Je peux m'en occuper la semaine prochaine ? » Le premier « non » est le plus difficile, mais chaque refus renforce votre capacité à protéger votre charge. Vous n'êtes pas là pour tout faire." },
+      { id: 42, defi: 'epuisement', horizon: 'moyen', titre: "Renégocier votre charge de travail avec votre manager (avec données)", effort: 'moyen', impact: 'tres_fort', miseEnOeuvre: "Pendant 2 semaines, documentez votre charge : temps par tâche, heures sup, urgences, demandes non planifiées. Présentez ces données : « Voici ma charge réelle. Je suis à X% de capacité. Pour tenir, j'aurais besoin de prioriser. Quelles tâches puis-je arrêter, déléguer ou reporter ? » Les données objectivent et empêchent le déni. Si résistance, demandez de trancher : « Si tout est prioritaire, rien ne l'est. J'ai besoin que tu m'aides à choisir. »" },
+      { id: 43, defi: 'epuisement', horizon: 'moyen', titre: "Supprimer ou déléguer 20% des tâches à faible valeur ajoutée", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Listez toutes vos tâches récurrentes. Pour chacune : importance réelle, qui d'autre pourrait la faire, que se passerait-il si non faite. Identifiez 20% candidates à l'élimination. Stratégie par tâche : déléguer (collègue, outil), simplifier (moins bien mais plus vite), espacer (hebdo → mensuel), supprimer (arrêter et voir si plainte). Testez progressivement. Souvent, personne ne remarque la disparition de tâches que vous pensiez indispensables." },
+      { id: 44, defi: 'epuisement', horizon: 'moyen', titre: "Instaurer des rituels de récupération (pauses, sport, déconnexion)", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Choisissez 3 rituels : vraie pause déjeuner de 45 min hors du poste, activité physique 2x/semaine (même 30 min de marche), heure de déconnexion le soir. Bloquez ces créneaux comme rendez-vous non négociables. Prévenez de vos règles de déconnexion. Les premières semaines seront inconfortables. Mais la récupération améliore concentration, créativité, productivité. Vous ferez mieux en moins de temps." },
+      { id: 45, defi: 'epuisement', horizon: 'long', titre: "Redéfinir votre périmètre de responsabilité de manière soutenable", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Si après optimisation, votre charge reste excessive, le problème est dans la définition du poste. Demandez un entretien formel avec manager/RH. Préparez : « Mon poste représente 130% d'un temps plein. Voici ce que je propose de garder, transférer, supprimer. » Soyez prêt à négocier. Si l'organisation refuse tout ajustement, vous avez une décision importante. Mais au moins, prise en connaissance de cause." },
+      { id: 46, defi: 'epuisement', horizon: 'long', titre: "Envisager un changement de poste si la charge est structurellement excessive", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Si toutes vos tentatives ont échoué et que la surcharge est intégrée à la culture, envisagez un changement. Explorez d'abord les options internes : mobilité vers un service moins sous pression, temps partiel, changement de périmètre. Si impossible, préparez une transition externe : CV, réseau, marché. Ne partez pas sous le coup de l'épuisement (risque de mal choisir), mais ne restez pas par peur. Votre santé vaut plus que n'importe quel poste." },
+      
+      // ISOLEMENT (7)
+      { id: 50, defi: 'isolement', horizon: 'quickwin', titre: "Prendre un café (réel ou virtuel) avec un collègue négligé", effort: 'faible', impact: 'fort', miseEnOeuvre: "Identifiez un collègue avec qui vous aviez de bonnes relations mais que vous n'avez pas vu : ancien coéquipier, contact d'un autre service. Envoyez : « Ça fait longtemps. Un café cette semaine ? » Pas d'agenda, juste le plaisir de renouer. Cette conversation rappellera que vous n'êtes pas seul, que vous avez des relations, que quelqu'un est content de vous voir. L'isolement se rompt une relation à la fois. Ce premier pas enclenche une dynamique positive." },
+      { id: 51, defi: 'isolement', horizon: 'quickwin', titre: "Envoyer un message de reconnaissance à quelqu'un cette semaine", effort: 'faible', impact: 'moyen', miseEnOeuvre: "Pensez à quelqu'un qui vous a aidé récemment : collègue qui a répondu rapidement, manager qui vous a défendu, prestataire efficace. Envoyez : « Je voulais te remercier pour [action précise]. Ça m'a vraiment aidé pour [résultat]. » Soyez spécifique et sincère. Ce message prend 2 minutes mais crée une connexion positive. La personne se sentira valorisée et associera votre nom à une interaction agréable. Capital relationnel contre l'isolement." },
+      { id: 52, defi: 'isolement', horizon: 'moyen', titre: "Rejoindre une communauté de pratiques ou un groupe transverse", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Renseignez-vous sur les communautés internes : clubs métiers, groupes d'intérêt (innovation, diversité), communautés techniques, réseaux alumni. Si rien n'existe, cherchez externes : associations professionnelles, meetups, groupes LinkedIn. Participez à un événement par mois. L'objectif : sortir de votre silo, rencontrer des personnes partageant vos centres d'intérêt, découvrir d'autres façons de travailler. Ces liens « faibles » élargissent votre horizon." },
+      { id: 53, defi: 'isolement', horizon: 'moyen', titre: "Proposer des moments de convivialité à votre équipe", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Prenez l'initiative d'organiser un moment informel : petit-déjeuner mensuel, afterwork, déjeuner d'équipe. Proposez à votre manager ou lancez vous-même. Commencez simple : « Et si on se retrouvait mardi midi ? » L'important est la régularité. Ces moments créent des espaces de conversation non-professionnelle où les liens se tissent. Vous découvrirez des aspects de vos collègues. En prenant l'initiative, vous vous positionnez comme « connecteur »." },
+      { id: 54, defi: 'isolement', horizon: 'moyen', titre: "Demander du feedback régulier à 2-3 personnes de confiance", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Identifiez 2-3 personnes dont vous valorisez l'opinion : pair, manager, mentor informel. Demandez un feedback régulier (mensuel ou trimestriel). Questions précises : « Qu'est-ce que je fais bien ? Qu'est-ce que je pourrais améliorer ? Y a-t-il quelque chose que tu n'oses pas me dire ? » Ce rituel crée confiance réciproque et vous sort de l'isolement en instaurant un dialogue régulier. Vous avez des « miroirs » bienveillants." },
+      { id: 55, defi: 'isolement', horizon: 'long', titre: "Construire un réseau de soutien solide (pairs, mentors, alliés)", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Construisez délibérément votre « équipe de soutien » : 2-3 pairs pour échanger sur vos défis, 1-2 mentors pour conseiller, 2-3 alliés dans différents services pour aider ponctuellement. Pour chacun, entretenez la relation : café mensuel avec pairs, point trimestriel avec mentors, message occasionnel aux alliés. Ce réseau est votre « filet de sécurité » : quand vous aurez un coup dur, vous saurez vers qui vous tourner." },
+      { id: 56, defi: 'isolement', horizon: 'long', titre: "Devenir vous-même une ressource pour d'autres (mentorat, entraide)", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Retournez la logique : au lieu de chercher des connexions pour vous, devenez une connexion pour les autres. Proposez d'aider les nouveaux, offrez de mentorer un junior, partagez vos connaissances. Le paradoxe : l'isolement se résout souvent mieux en donnant. Quand vous aidez, vous créez des liens réciproques, vous vous sentez utile, vous développez une réputation de personne ressource. Les gens viennent vers vous." },
+      
+      // DÉSENGAGEMENT (7)
+      { id: 60, defi: 'desengagement', horizon: 'quickwin', titre: "Prendre une initiative visible, même petite, cette semaine", effort: 'faible', impact: 'fort', miseEnOeuvre: "Identifiez une petite amélioration sans demander de permission : réorganiser un document partagé, proposer une solution à un irritant, partager une info utile, aider un collègue en difficulté. L'action n'a pas besoin d'être spectaculaire, mais visible. Le désengagement s'auto-entretient par l'inaction : moins on fait, moins on a envie. Cette micro-initiative brise le cercle. Elle vous rappelle que vous avez du pouvoir d'agir. Chaque petite action en appelle une autre." },
+      { id: 61, defi: 'desengagement', horizon: 'quickwin', titre: "Identifier un aspect de votre travail qui vous plaît encore", effort: 'faible', impact: 'moyen', miseEnOeuvre: "Même dans le désengagement le plus profond, il reste un aspect qui vous convient : tâche que vous faites bien, collègue apprécié, type de projet, moment de la journée. Identifiez cet îlot et analysez pourquoi : autonomie, créativité, contact humain, résolution de problèmes, reconnaissance ? Ces indices guideront vers ce qu'il faudrait changer ou amplifier. Cultivez consciemment ces moments positifs au lieu de vous focaliser sur ce qui ne va pas." },
+      { id: 62, defi: 'desengagement', horizon: 'moyen', titre: "Demander une mission différente ou un projet qui vous motive", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Repérez un projet qui vous attire : nouveau produit, équipe, client, sujet. Préparez une candidature informelle : pourquoi ce sujet vous motive, quelle valeur ajoutée, comment contribuer sans abandonner toutes vos responsabilités. Demandez un entretien. Formulez positivement : « Je cherche à me remotiver et ce projet m'enthousiasme » plutôt que « Mon poste me déprime ». Une mission stimulante peut suffire à relancer l'engagement." },
+      { id: 63, defi: 'desengagement', horizon: 'moyen', titre: "Exprimer vos besoins à votre manager (reconnaissance, autonomie, sens)", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Identifiez le besoin non satisfait : reconnaissance insuffisante, manque d'autonomie, absence de sens, relations dégradées, perspectives bloquées. Demandez un entretien avec objectif clair : « J'ai besoin de [besoin] pour me sentir engagé. Actuellement, je ressens [situation]. Qu'est-ce qu'on pourrait faire ensemble ? » Votre manager n'est probablement pas conscient de ce que vous vivez. Cette conversation peut débloquer. Si rien ne change après plusieurs échanges, le problème est structurel." },
+      { id: 64, defi: 'desengagement', horizon: 'moyen', titre: "Explorer les opportunités en interne (mobilité, projets transverses)", effort: 'moyen', impact: 'fort', miseEnOeuvre: "Consacrez du temps à explorer : offres de mobilité interne, projets transverses, services qui recrutent. Participez aux événements internes exposant d'autres métiers. Prenez des cafés avec des personnes de services qui vous intriguent. Cette exploration montre que votre entreprise est plus vaste que votre poste, qu'il existe peut-être un rôle plus adapté. L'information seule ne suffit pas, mais prépare une décision éclairée." },
+      { id: 65, defi: 'desengagement', horizon: 'long', titre: "Redéfinir votre contrat psychologique avec l'organisation", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Le « contrat psychologique » désigne les attentes mutuelles implicites entre vous et votre employeur. Quand le désengagement s'installe, c'est souvent que ce contrat est rompu. Clarifiez : qu'attendez-vous vraiment (rémunération, reconnaissance, sens, développement, équilibre) ? Qu'êtes-vous prêt à donner ? Qu'est-ce que l'organisation peut offrir ? Cette clarification peut mener à une renégociation explicite, ou à accepter que vos attentes et la réalité sont incompatibles." },
+      { id: 66, defi: 'desengagement', horizon: 'long', titre: "Si rien ne change : préparer sérieusement une transition professionnelle", effort: 'fort', impact: 'tres_fort', miseEnOeuvre: "Si après 6-12 mois d'efforts, rien n'a bougé, préparez votre départ méthodiquement : CV et LinkedIn à jour, réseau activé, marché exploré, options évaluées (autre entreprise, freelance, reconversion, pause). Préparez financièrement (épargne, indemnités). Ne partez pas sous la frustration, mais ne restez pas par peur. Parfois, la meilleure action régénérative est de se régénérer ailleurs. Un départ préparé est un départ réussi." }
+    ];
+
+    function App() {
+      const [selectedDefi, setSelectedDefi] = useState(null);
+      const [selectedAction, setSelectedAction] = useState(null);
+      const [favorites, setFavorites] = useState([]);
+      const [toTest, setToTest] = useState([]);
+      const [filterHorizon, setFilterHorizon] = useState('all');
+      const [searchTerm, setSearchTerm] = useState('');
+
+      useEffect(() => {
+        try {
+          const saved = localStorage.getItem('banque_actions_v2');
+          if (saved) {
+            const data = JSON.parse(saved);
+            if (data.favorites) setFavorites(data.favorites);
+            if (data.toTest) setToTest(data.toTest);
+          }
+        } catch (e) {}
+      }, []);
+
+      useEffect(() => {
+        localStorage.setItem('banque_actions_v2', JSON.stringify({ favorites, toTest }));
+      }, [favorites, toTest]);
+
+      useEffect(() => {
+        const handleEscape = (e) => { if (e.key === 'Escape') setSelectedAction(null); };
+        window.addEventListener('keydown', handleEscape);
+        return () => window.removeEventListener('keydown', handleEscape);
+      }, []);
+
+      const filteredActions = useMemo(() => {
+        let actions = ACTIONS;
+        if (selectedDefi) actions = actions.filter(a => a.defi === selectedDefi);
+        if (filterHorizon !== 'all') actions = actions.filter(a => a.horizon === filterHorizon);
+        if (searchTerm) {
+          const term = searchTerm.toLowerCase();
+          actions = actions.filter(a => a.titre.toLowerCase().includes(term) || a.miseEnOeuvre.toLowerCase().includes(term));
+        }
+        return actions;
+      }, [selectedDefi, filterHorizon, searchTerm]);
+
+      const toggleFav = (id, e) => { e?.stopPropagation(); setFavorites(p => p.includes(id) ? p.filter(i => i !== id) : [...p, id]); };
+      const toggleTest = (id, e) => { e?.stopPropagation(); setToTest(p => p.includes(id) ? p.filter(i => i !== id) : [...p, id]); };
+      const getDefi = (id) => DEFIS.find(d => d.id === id);
+
+      const stats = useMemo(() => ({
+        total: ACTIONS.length,
+        quickwins: ACTIONS.filter(a => a.horizon === 'quickwin').length,
+        byDefi: DEFIS.map(d => ({ ...d, count: ACTIONS.filter(a => a.defi === d.id).length }))
+      }), []);
+
+      return (
+        <div>
+          <header className="header">
+            <div className="container">
+              <h1>📚 Banque d'Actions Intelligente</h1>
+              <p>{stats.total} actions concrètes pour les 7 défis professionnels</p>
+              <div className="stats">
+                <span className="stat">⭐ {favorites.length} favoris</span>
+                <span className="stat">🧪 {toTest.length} à tester</span>
+                <span className="stat">⚡ {stats.quickwins} quick wins</span>
+              </div>
+            </div>
+          </header>
+
+          <main className="main container">
+            <section>
+              <h2 className="section-title">Sélectionnez un défi</h2>
+              <div className="defis-grid">
+                <button onClick={() => setSelectedDefi(null)} className={`defi-btn ${!selectedDefi ? 'active' : ''}`} style={{background: !selectedDefi ? '#d1fae5' : 'white', color: '#059669'}}>
+                  <div className="emoji">📋</div>
+                  <div className="name">Tous</div>
+                  <div className="count">{stats.total}</div>
+                </button>
+                {DEFIS.map(d => (
+                  <button key={d.id} onClick={() => setSelectedDefi(d.id)} className={`defi-btn ${selectedDefi === d.id ? 'active' : ''}`} style={{background: selectedDefi === d.id ? d.bgMedium : d.bgLight, color: d.color}}>
+                    <div className="emoji">{d.emoji}</div>
+                    <div className="name">{d.nom}</div>
+                    <div className="count">{stats.byDefi.find(x => x.id === d.id)?.count}</div>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {selectedDefi && (
+              <div className="conseil" style={{background: getDefi(selectedDefi).bgLight, borderColor: getDefi(selectedDefi).color, color: getDefi(selectedDefi).color}}>
+                {selectedDefi === 'epuisement' && <div className="alerte">{ALERTE}</div>}
+                {CONSEILS[selectedDefi]}
+              </div>
+            )}
+
+            <div className="filters">
+              {['all', 'quickwin', 'moyen', 'long'].map(h => (
+                <button key={h} onClick={() => setFilterHorizon(h)} className={`filter-btn ${filterHorizon === h ? 'active' : ''}`}>
+                  {h === 'all' ? '📋 Tous' : HORIZONS[h]?.label}
+                </button>
+              ))}
+              <input type="text" placeholder="🔍 Rechercher..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="search" />
+              <span className="results-count">{filteredActions.length} action{filteredActions.length > 1 ? 's' : ''}</span>
+            </div>
+
+            <div className="actions-grid">
+              {filteredActions.map(action => {
+                const defi = getDefi(action.defi);
+                const horizon = HORIZONS[action.horizon];
+                const effort = EFFORTS[action.effort];
+                const impact = IMPACTS[action.impact];
+                const isFav = favorites.includes(action.id);
+                const isTest = toTest.includes(action.id);
+                return (
+                  <div key={action.id} onClick={() => setSelectedAction(action)} className="action-card" style={{borderColor: defi.color}}>
+                    <div className="content">
+                      <div className="header-row">
+                        <div className="badges">
+                          <span style={{fontSize:'1.25rem'}}>{defi.emoji}</span>
+                          <span className="badge" style={{background: horizon.bg, color: horizon.color}}>{horizon.label}</span>
+                        </div>
+                        <div className="actions-btns">
+                          <button onClick={(e) => toggleFav(action.id, e)} className={`action-btn ${isFav ? 'active-fav' : ''}`}>{isFav ? '★' : '☆'}</button>
+                          <button onClick={(e) => toggleTest(action.id, e)} className={`action-btn ${isTest ? 'active-test' : ''}`}>🧪</button>
+                        </div>
+                      </div>
+                      <h3>{action.titre}</h3>
+                      <p className="preview">{action.miseEnOeuvre.substring(0, 150)}...</p>
+                      <div className="meta">
+                        <span className="meta-item">{effort.emoji} {effort.label}</span>
+                        <span className="meta-item">{'⭐'.repeat(impact.stars)} {impact.label}</span>
+                      </div>
+                    </div>
+                    <div className="footer">Cliquer pour voir la mise en œuvre détaillée →</div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {filteredActions.length === 0 && (
+              <div className="empty">
+                <div className="icon">🔍</div>
+                <p>Aucune action ne correspond à vos critères</p>
+                <button onClick={() => { setFilterHorizon('all'); setSearchTerm(''); setSelectedDefi(null); }}>Réinitialiser les filtres</button>
+              </div>
+            )}
+          </main>
+
+          {selectedAction && (
+            <div className="modal-overlay" onClick={() => setSelectedAction(null)}>
+              <div className="modal" onClick={(e) => e.stopPropagation()}>
+                {(() => {
+                  const a = selectedAction;
+                  const defi = getDefi(a.defi);
+                  const horizon = HORIZONS[a.horizon];
+                  const effort = EFFORTS[a.effort];
+                  const impact = IMPACTS[a.impact];
+                  const isFav = favorites.includes(a.id);
+                  const isTest = toTest.includes(a.id);
+                  return (
+                    <>
+                      <div className="modal-header" style={{background: defi.bgLight}}>
+                        <div className="top">
+                          <div className="badges">
+                            <span style={{fontSize:'1.75rem'}}>{defi.emoji}</span>
+                            <span className="badge" style={{background: defi.bgMedium, color: defi.color}}>{defi.nom}</span>
+                            <span className="badge" style={{background: horizon.bg, color: horizon.color}}>{horizon.label}</span>
+                          </div>
+                          <button className="close" onClick={() => setSelectedAction(null)}>✕</button>
+                        </div>
+                        <h2>{a.titre}</h2>
+                      </div>
+                      <div className="modal-body">
+                        <div className="meta-grid">
+                          <div className="meta-item"><span className="meta-label">Effort :</span><span className="meta-value">{effort.emoji} {effort.label}</span></div>
+                          <div className="meta-item"><span className="meta-label">Impact :</span><span className="meta-value">{'⭐'.repeat(impact.stars)} {impact.label}</span></div>
+                          <div className="meta-item"><span className="meta-label">Horizon :</span><span className="meta-value">{horizon.sub}</span></div>
+                        </div>
+                        <h3>📋 Mise en œuvre concrète</h3>
+                        <div className="mise-en-oeuvre">{a.miseEnOeuvre}</div>
+                        <div className="buttons">
+                          <button onClick={(e) => toggleFav(a.id, e)} className={`btn btn-fav ${isFav ? 'active' : ''}`}>{isFav ? '★ Dans mes favoris' : '☆ Ajouter aux favoris'}</button>
+                          <button onClick={(e) => toggleTest(a.id, e)} className={`btn btn-test ${isTest ? 'active' : ''}`}>{isTest ? '🧪 À tester' : '🧪 Mettre à tester'}</button>
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+              </div>
+            </div>
+          )}
+
+          <footer className="footer-site">
+            <p>📚 Banque d'Actions Intelligente • Management Régénératif</p>
+            <p>{stats.total} actions • {stats.quickwins} quick wins • 7 défis • © {new Date().getFullYear()}</p>
+          </footer>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
